@@ -1,0 +1,151 @@
+/* style.css — flourishes on top of Tailwind utility classes.
+   Signature element: product cards styled like hanging market price tags. */
+
+body {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  background-color: #efe6d2;
+  background-image: radial-gradient(#d8cbaa 0.7px, transparent 0.7px);
+  background-size: 18px 18px;
+}
+
+.font-display {
+  font-family: "Fraunces", serif;
+}
+
+/* ---------- Nav links ---------- */
+.nav-link {
+  position: relative;
+  padding-bottom: 2px;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  height: 3px;
+  width: 0%;
+  background-color: #c1442e;
+  transition: width 0.2s ease;
+}
+.nav-link:hover::after,
+.nav-link--active::after {
+  width: 100%;
+}
+.nav-link--active {
+  color: #c1442e;
+}
+
+/* ---------- Hamburger ---------- */
+.hamburger-line {
+  display: block;
+  width: 22px;
+  height: 2.5px;
+  background-color: #2b2620;
+  margin: 2.5px 0;
+  border-radius: 2px;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+#hamburger-btn.is-open .hamburger-line:nth-child(1) {
+  transform: translateY(5px) rotate(45deg);
+}
+#hamburger-btn.is-open .hamburger-line:nth-child(2) {
+  opacity: 0;
+}
+#hamburger-btn.is-open .hamburger-line:nth-child(3) {
+  transform: translateY(-5px) rotate(-45deg);
+}
+
+/* ---------- Hero signboard ---------- */
+.signboard {
+  background: repeating-linear-gradient(
+    135deg,
+    #9e3524,
+    #9e3524 14px,
+    #c1442e 14px,
+    #c1442e 28px
+  );
+}
+
+/* ---------- Price tag product card (signature element) ---------- */
+.price-tag {
+  position: relative;
+  background: #fffdf8;
+  border: 2px solid #2b2620;
+  border-radius: 10px;
+  padding: 1.5rem 1.25rem 1.25rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 4px 4px 0 #d8cbaa;
+}
+.price-tag:hover {
+  transform: translateY(-4px) rotate(0deg) !important;
+  box-shadow: 6px 6px 0 #d9a441;
+}
+.price-tag:nth-child(3n + 1) {
+  transform: rotate(-1.4deg);
+}
+.price-tag:nth-child(3n + 2) {
+  transform: rotate(1deg);
+}
+.price-tag:nth-child(3n) {
+  transform: rotate(-0.6deg);
+}
+.price-tag::before {
+  /* the "hole" at the top of the tag */
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 22px;
+  width: 16px;
+  height: 16px;
+  background: #efe6d2;
+  border: 2px solid #2b2620;
+  border-radius: 50%;
+}
+.price-tag::after {
+  /* perforated cut-line under the hole */
+  content: "";
+  position: absolute;
+  top: 20px;
+  left: 0;
+  right: 0;
+  height: 0;
+  border-top: 2px dashed #d8cbaa;
+}
+.price-tag .price-tag__body {
+  margin-top: 14px;
+}
+
+/* ---------- Chat bubbles (Tanya AI) ---------- */
+.chat-bubble {
+  max-width: 80%;
+  padding: 0.65rem 1rem;
+  border-radius: 1rem;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+.chat-bubble--user {
+  background: #4c7a3d;
+  color: #fffdf8;
+  border-bottom-right-radius: 0.25rem;
+  margin-left: auto;
+}
+.chat-bubble--ai {
+  background: #fffdf8;
+  border: 2px solid #2b2620;
+  border-bottom-left-radius: 0.25rem;
+  margin-right: auto;
+}
+
+/* ---------- Misc ---------- */
+.stock-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+}
+
+@media (min-width: 768px) {
+  .hero-title {
+    font-size: 3.25rem;
+  }
+}

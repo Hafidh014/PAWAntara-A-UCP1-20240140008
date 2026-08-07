@@ -1,0 +1,20 @@
+{
+  "name": "toko-sembako-ariesta",
+  "version": "1.0.0",
+  "description": "Website & REST API Toko Sembako Ariesta dengan fitur Tanya AI (dummy) - Sprint 1",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
+  "keywords": ["express", "ejs", "sembako", "paw"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  }
+}
