@@ -1,0 +1,43 @@
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title><%= title %></title>
+<meta name="description" content="Toko Sembako Ariesta — beras, minyak, gula, telur, dan kebutuhan pokok rumah tangga. Cek stok & harga, tanya langsung ke Tanya AI." />
+
+<!-- Tailwind CDN (dipilih sesuai ketentuan styling PRD) -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          kraft: {
+            50: "#FFFDF8",
+            100: "#F7EFDD",
+            200: "#EFE6D2",
+            300: "#D8CBAA",
+          },
+          ink: "#2B2620",
+          chili: {
+            DEFAULT: "#C1442E",
+            dark: "#9E3524",
+          },
+          leaf: {
+            DEFAULT: "#4C7A3D",
+            dark: "#375C2C",
+          },
+          turmeric: "#D9A441",
+        },
+        fontFamily: {
+          display: ["Fraunces", "serif"],
+          body: ["Plus Jakarta Sans", "sans-serif"],
+        },
+      },
+    },
+  };
+</script>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;0,900;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="/css/style.css" />

@@ -1,0 +1,40 @@
+<header class="sticky top-0 z-50 bg-kraft-50/95 backdrop-blur border-b-2 border-ink">
+  <nav class="max-w-6xl mx-auto px-5 flex items-center justify-between h-16" aria-label="Navigasi utama">
+    <a href="/" class="flex items-center gap-2 font-display font-bold text-xl text-ink shrink-0">
+      <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-chili text-kraft-50 text-lg rotate-[-6deg]">🌾</span>
+      <span>Toko Ariesta</span>
+    </a>
+
+    <!-- Desktop menu -->
+    <ul class="hidden md:flex items-center gap-8 font-body font-semibold text-ink">
+      <li><a href="/" class="nav-link <%= activePage === 'beranda' ? 'nav-link--active' : '' %>">Beranda</a></li>
+      <li><a href="/produk" class="nav-link <%= activePage === 'produk' ? 'nav-link--active' : '' %>">Produk</a></li>
+      <li><a href="/tanya-ai" class="nav-link <%= activePage === 'tanya-ai' ? 'nav-link--active' : '' %>">Tanya AI</a></li>
+    </ul>
+
+    <a href="/tanya-ai" class="hidden md:inline-flex items-center gap-1.5 bg-leaf hover:bg-leaf-dark text-kraft-50 font-body font-bold text-sm px-4 py-2.5 rounded-full transition-colors">
+      💬 Tanya AI
+    </a>
+
+    <!-- Hamburger button (mobile) -->
+    <button
+      id="hamburger-btn"
+      type="button"
+      class="md:hidden flex flex-col justify-center items-center h-10 w-10 rounded-md border-2 border-ink"
+      aria-label="Buka menu navigasi"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+  </nav>
+
+  <!-- Mobile menu -->
+  <ul id="mobile-menu" class="md:hidden hidden flex-col gap-1 px-5 pb-5 font-body font-semibold text-ink border-t-2 border-ink bg-kraft-50">
+    <li><a href="/" class="block py-3 <%= activePage === 'beranda' ? 'text-chili' : '' %>">Beranda</a></li>
+    <li><a href="/produk" class="block py-3 <%= activePage === 'produk' ? 'text-chili' : '' %>">Produk</a></li>
+    <li><a href="/tanya-ai" class="block py-3 <%= activePage === 'tanya-ai' ? 'text-chili' : '' %>">Tanya AI 💬</a></li>
+  </ul>
+</header>
