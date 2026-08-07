@@ -3,9 +3,9 @@
 Proyek UCP1 Pemrograman Aplikasi Web (PAW) — website toko sembako dengan fitur
 Tanya AI (dummy). Dibangun dengan Node.js + Express.js + EJS.
 
-> **Nama:** _(isi nama kamu)_
-> **NIM:** _(isi NIM kamu)_
-> **Kelas:** _(isi kelas kamu)_
+> **Nama:** _Muhammad Hafidh Hasrullah_
+> **NIM:** _2024014008_
+> **Kelas:** _B_
 
 ## Deskripsi Singkat
 
@@ -96,9 +96,3 @@ hamburger fungsional di layar mobile.
 - EJS (view engine) + partials
 - Tailwind CDN (styling)
 - Vanilla JavaScript (hamburger menu, interaksi form)
-
-## Catatan
-
-Fitur Tanya AI **tidak** memanggil API AI pihak ketiga (OpenAI/Anthropic/
-Gemini/dsb) — sesuai ketentuan tugas, balasannya akan berupa logika dummy
-(keyword matching) yang berjalan di backend Express, dikerjakan di Sprint 2.
