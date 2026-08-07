@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <%- include('partials/head') %>
+</head>
+<body class="text-ink">
+  <%- include('partials/navbar') %>
+
+  <main class="max-w-2xl mx-auto px-5 py-12">
+    <header class="mb-8 text-center">
+      <p class="font-body font-bold text-chili uppercase tracking-widest text-xs mb-1">Fitur Baru</p>
+      <h1 class="font-display font-bold text-3xl md:text-4xl mb-2">Tanya AI</h1>
+      <p class="font-body text-ink/70">
+        Tanya soal jam buka, ongkir, cara bayar, atau ketersediaan stok — dijawab langsung.
+      </p>
+    </header>
+
+    <section class="bg-kraft-50 border-2 border-ink rounded-2xl overflow-hidden shadow-[6px_6px_0_#D8CBAA]" aria-label="Jendela chat Tanya AI">
+      <div class="bg-ink text-kraft-50 px-5 py-3 flex items-center gap-2">
+        <span class="text-lg" aria-hidden="true">🤖</span>
+        <p class="font-body font-bold text-sm">Asisten Toko Ariesta</p>
+      </div>
+
+      <!-- Riwayat chat -->
+      <div id="chat-log" class="flex flex-col gap-3 p-5 min-h-[320px] max-h-[420px] overflow-y-auto" aria-live="polite">
+        <div class="chat-bubble chat-bubble--ai">
+          Halo! 👋 Aku asisten Toko Sembako Ariesta. Coba tanya soal jam buka, ongkir,
+          cara pembayaran, atau stok produk ya.
+          <br /><br />
+          <em class="text-xs text-ink/50">(Balasan otomatis di sini baru aktif di Sprint 2 — sekarang masih tampilan saja.)</em>
+        </div>
+      </div>
+
+      <!-- Form kirim pertanyaan -->
+      <form id="chat-form" class="border-t-2 border-ink p-4 flex gap-2" aria-label="Kirim pertanyaan ke Tanya AI">
+        <label for="chat-input" class="sr-only">Tulis pertanyaanmu</label>
+        <input
+          type="text"
+          id="chat-input"
+          name="message"
+          required
+          placeholder="Tulis pertanyaanmu di sini…"
+          class="flex-1 border-2 border-kraft-300 rounded-full px-4 py-2.5 font-body focus:outline-none focus:border-chili"
+        />
+        <button
+          type="submit"
+          class="bg-chili hover:bg-chili-dark text-kraft-50 font-body font-bold px-5 py-2.5 rounded-full transition-colors"
+        >
+          Kirim
+        </button>
+      </form>
+    </section>
+
+    <p class="font-body text-xs text-ink/50 text-center mt-4">
+      Balasan dihasilkan oleh logika sederhana di server toko, bukan AI pihak ketiga.
+    </p>
+  </main>
+
+  <%- include('partials/footer') %>
+  <script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <%- include('partials/head') %>
+</head>
+<body class="text-ink">
+  <%- include('partials/navbar') %>
+
+  <main class="max-w-2xl mx-auto px-5 py-24 text-center">
+    <p class="text-6xl mb-4" aria-hidden="true">🧭</p>
+    <h1 class="font-display font-bold text-3xl mb-2">Halaman Tidak Ditemukan</h1>
+    <p class="font-body text-ink/60 mb-8"><code><%= path %></code> gak ada di toko kami.</p>
+    <a href="/" class="inline-block bg-chili hover:bg-chili-dark text-kraft-50 font-body font-bold px-6 py-3 rounded-full transition-colors">
+      Kembali ke Beranda
+    </a>
+  </main>
+
+  <%- include('partials/footer') %>
+  <script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <%- include('partials/head') %>
+</head>
+<body class="text-ink">
+  <%- include('partials/navbar') %>
+
+  <main class="max-w-4xl mx-auto px-5 py-12">
+    <a href="/produk" class="nav-link font-body font-semibold text-sm inline-block mb-8">&larr; Kembali ke daftar produk</a>
+
+    <% if (!product) { %>
+      <section class="text-center py-20 border-2 border-dashed border-kraft-300 rounded-2xl" aria-labelledby="notfound-heading">
+        <p class="text-6xl mb-4" aria-hidden="true">📭</p>
+        <h1 id="notfound-heading" class="font-display font-bold text-2xl mb-2">Produk Tidak Ditemukan</h1>
+        <p class="font-body text-ink/60 mb-6">Produk yang kamu cari mungkin sudah tidak tersedia atau ID-nya salah.</p>
+        <a href="/produk" class="inline-block bg-chili hover:bg-chili-dark text-kraft-50 font-body font-bold px-6 py-3 rounded-full transition-colors">
+          Lihat Semua Produk
+        </a>
+      </section>
+    <% } else { %>
+      <article class="grid md:grid-cols-2 gap-10 items-start">
+        <div class="bg-kraft-50 border-2 border-ink rounded-2xl p-12 flex items-center justify-center shadow-[6px_6px_0_#D8CBAA]">
+          <span class="text-8xl" aria-hidden="true"><%= product.icon %></span>
+        </div>
+
+        <div>
+          <p class="font-body font-bold text-leaf uppercase tracking-widest text-xs mb-2"><%= product.category %></p>
+          <h1 class="font-display font-bold text-3xl mb-3 leading-tight"><%= product.name %></h1>
+          <p class="font-display font-black text-3xl text-chili mb-1"><%= formatRupiah(product.price) %></p>
+          <p class="font-body text-sm text-ink/60 mb-6">per <%= product.unit %></p>
+
+          <div class="flex items-center gap-2 mb-6">
+            <span class="stock-dot <%= product.stock > 5 ? 'bg-leaf' : 'bg-turmeric' %>"></span>
+            <p class="font-body text-sm">
+              <% if (product.stock > 5) { %>
+                Stok tersedia (<%= product.stock %> <%= product.unit %>)
+              <% } else if (product.stock > 0) { %>
+                Stok menipis, tinggal <%= product.stock %> <%= product.unit %>
+              <% } else { %>
+                Stok habis
+              <% } %>
+            </p>
+          </div>
+
+          <p class="font-body text-ink/80 leading-relaxed mb-8"><%= product.description %></p>
+
+          <a href="/tanya-ai" class="inline-flex items-center gap-1.5 bg-ink text-kraft-50 font-body font-bold px-6 py-3 rounded-full hover:bg-black transition-colors">
+            💬 Tanya soal produk ini
+          </a>
+        </div>
+      </article>
+    <% } %>
+  </main>
+
+  <%- include('partials/footer') %>
+  <script src="/js/main.js"></script>
+</body>
+</html>

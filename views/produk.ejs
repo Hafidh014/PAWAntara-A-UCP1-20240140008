@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <%- include('partials/head') %>
+</head>
+<body class="text-ink">
+  <%- include('partials/navbar') %>
+
+  <main class="max-w-6xl mx-auto px-5 py-12">
+    <header class="mb-8">
+      <p class="font-body font-bold text-chili uppercase tracking-widest text-xs mb-1">Katalog</p>
+      <h1 class="font-display font-bold text-3xl md:text-4xl mb-2">Semua Produk</h1>
+      <p class="font-body text-ink/70 max-w-xl">
+        Cari produk yang kamu butuhkan, atau saring lewat kategori di samping.
+      </p>
+    </header>
+
+    <!-- Filter form: GET, jadi hasilnya bisa di-bookmark/di-share lewat URL -->
+    <form method="GET" action="/produk" class="bg-kraft-50 border-2 border-ink rounded-2xl p-5 mb-10 flex flex-col md:flex-row gap-4 md:items-end" role="search" aria-label="Filter produk">
+      <div class="flex-1">
+        <label for="search" class="block font-body font-semibold text-sm mb-1.5">Cari produk</label>
+        <input
+          type="search"
+          id="search"
+          name="search"
+          value="<%= searchTerm %>"
+          placeholder="Contoh: beras, gula, minyak…"
+          class="w-full border-2 border-kraft-300 rounded-lg px-4 py-2.5 font-body focus:outline-none focus:border-chili"
+        />
+      </div>
+
+      <div class="md:w-56">
+        <label for="kategori" class="block font-body font-semibold text-sm mb-1.5">Kategori</label>
+        <select
+          id="kategori"
+          name="kategori"
+          class="w-full border-2 border-kraft-300 rounded-lg px-4 py-2.5 font-body focus:outline-none focus:border-chili"
+        >
+          <option value="">Semua kategori</option>
+          <% categories.forEach(function(cat) { %>
+            <option value="<%= cat %>" <%= selectedCategory === cat ? 'selected' : '' %>>
+              <%= categoryLabels[cat] || cat %>
+            </option>
+          <% }); %>
+        </select>
+      </div>
+
+      <div class="flex gap-2">
+        <button type="submit" class="bg-chili hover:bg-chili-dark text-kraft-50 font-body font-bold px-5 py-2.5 rounded-lg transition-colors">
+          Saring
+        </button>
+        <% if (selectedCategory || searchTerm) { %>
+          <a href="/produk" class="border-2 border-ink font-body font-bold px-5 py-2.5 rounded-lg hover:bg-kraft-100 transition-colors">
+            Reset
+          </a>
+        <% } %>
+      </div>
+    </form>
+
+    <% if (products.length === 0) { %>
+      <div class="text-center py-20 border-2 border-dashed border-kraft-300 rounded-2xl">
+        <p class="text-5xl mb-4" aria-hidden="true">🔍</p>
+        <p class="font-display font-bold text-xl mb-1">Produk tidak ditemukan</p>
+        <p class="font-body text-ink/60">Coba ubah kata kunci atau kategori pencarian.</p>
+      </div>
+    <% } else { %>
+      <p class="font-body text-sm text-ink/60 mb-5">Menampilkan <%= products.length %> produk</p>
+      <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
+        <% products.forEach(function(product) { %>
+          <article class="price-tag">
+            <div class="price-tag__body">
+              <p class="text-4xl mb-2" aria-hidden="true"><%= product.icon %></p>
+              <p class="font-body text-[11px] font-bold uppercase tracking-wide text-leaf mb-1">
+                <%= categoryLabels[product.category] || product.category %>
+              </p>
+              <h2 class="font-display font-bold text-lg leading-snug mb-1">
+                <a href="/produk/<%= product.id %>" class="hover:text-chili"><%= product.name %></a>
+              </h2>
+              <p class="font-body text-sm text-ink/60 mb-3">per <%= product.unit %></p>
+              <div class="flex items-center justify-between">
+                <p class="font-display font-black text-xl text-chili"><%= formatRupiah(product.price) %></p>
+                <p class="font-body text-xs text-ink/60 flex items-center gap-1.5">
+                  <span class="stock-dot <%= product.stock > 5 ? 'bg-leaf' : 'bg-turmeric' %>"></span>
+                  Stok <%= product.stock %>
+                </p>
+              </div>
+            </div>
+          </article>
+        <% }); %>
+      </div>
+    <% } %>
+  </main>
+
+  <%- include('partials/footer') %>
+  <script src="/js/main.js"></script>
+</body>
+</html>
