@@ -15,36 +15,36 @@
       </p>
     </header>
 
-    <section class="bg-kraft-50 border-2 border-ink rounded-2xl overflow-hidden shadow-[6px_6px_0_#D8CBAA]" aria-label="Jendela chat Tanya AI">
+    <section class="bg-kraft-50 border border-kraft-300 rounded-2xl overflow-hidden shadow-sm" aria-label="Jendela chat Tanya AI">
       <div class="bg-ink text-kraft-50 px-5 py-3 flex items-center gap-2">
-        <span class="text-lg" aria-hidden="true">🤖</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="2.5"/><path d="M9 8V5.5a3 3 0 0 1 6 0V8"/><circle cx="9" cy="13.5" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="13.5" r="1" fill="currentColor" stroke="none"/></svg>
         <p class="font-body font-bold text-sm">Asisten Toko Ariesta</p>
       </div>
 
       <!-- Riwayat chat -->
       <div id="chat-log" class="flex flex-col gap-3 p-5 min-h-[320px] max-h-[420px] overflow-y-auto" aria-live="polite">
         <div class="chat-bubble chat-bubble--ai">
-          Halo! 👋 Aku asisten Toko Sembako Ariesta. Coba tanya soal jam buka, ongkir,
-          cara pembayaran, atau stok produk ya.
-          <br /><br />
-          <em class="text-xs text-ink/50">(Balasan otomatis di sini baru aktif di Sprint 2 — sekarang masih tampilan saja.)</em>
+          Halo! Aku asisten Toko Sembako Ariesta. Coba tanya soal jam buka, ongkir,
+          cara pembayaran, lokasi, atau stok produk ya.
         </div>
       </div>
 
       <!-- Form kirim pertanyaan -->
-      <form id="chat-form" class="border-t-2 border-ink p-4 flex gap-2" aria-label="Kirim pertanyaan ke Tanya AI">
+      <form id="chat-form" class="border-t border-kraft-300 p-4 flex gap-2" aria-label="Kirim pertanyaan ke Tanya AI">
         <label for="chat-input" class="sr-only">Tulis pertanyaanmu</label>
         <input
           type="text"
           id="chat-input"
           name="message"
           required
+          autocomplete="off"
           placeholder="Tulis pertanyaanmu di sini…"
-          class="flex-1 border-2 border-kraft-300 rounded-full px-4 py-2.5 font-body focus:outline-none focus:border-chili"
+          class="flex-1 border border-kraft-300 rounded-full px-4 py-2.5 font-body focus:outline-none focus:border-chili"
         />
         <button
           type="submit"
-          class="bg-chili hover:bg-chili-dark text-kraft-50 font-body font-bold px-5 py-2.5 rounded-full transition-colors"
+          id="chat-send-btn"
+          class="bg-chili hover:bg-chili-dark text-kraft-50 font-body font-bold px-5 py-2.5 rounded-full transition-colors disabled:opacity-60"
         >
           Kirim
         </button>
@@ -58,5 +58,6 @@
 
   <%- include('partials/footer') %>
   <script src="/js/main.js"></script>
+  <script src="/js/chat.js"></script>
 </body>
 </html>

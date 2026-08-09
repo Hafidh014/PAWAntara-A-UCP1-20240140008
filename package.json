@@ -7,10 +7,16 @@
     "start": "node app.js",
     "dev": "nodemon app.js"
   },
-  "keywords": ["express", "ejs", "sembako", "paw"],
+  "keywords": [
+    "express",
+    "ejs",
+    "sembako",
+    "paw"
+  ],
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "bcryptjs": "^3.0.3",
     "ejs": "^3.1.10",
     "express": "^4.19.2"
   },

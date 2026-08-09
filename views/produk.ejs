@@ -11,12 +11,13 @@
       <p class="font-body font-bold text-chili uppercase tracking-widest text-xs mb-1">Katalog</p>
       <h1 class="font-display font-bold text-3xl md:text-4xl mb-2">Semua Produk</h1>
       <p class="font-body text-ink/70 max-w-xl">
-        Cari produk yang kamu butuhkan, atau saring lewat kategori di samping.
+        Cari produk yang kamu butuhkan, atau Filter lewat kategori di samping.
+        Data diambil langsung dari toko, jadi selalu ter-update.
       </p>
     </header>
 
-    <!-- Filter form: GET, jadi hasilnya bisa di-bookmark/di-share lewat URL -->
-    <form method="GET" action="/produk" class="bg-kraft-50 border-2 border-ink rounded-2xl p-5 mb-10 flex flex-col md:flex-row gap-4 md:items-end" role="search" aria-label="Filter produk">
+    <!-- Filter: dikirim lewat Fetch API, bukan reload halaman (FR-16) -->
+    <form id="filter-form" class="bg-kraft-50 border border-kraft-300 rounded-2xl p-5 mb-10 flex flex-col md:flex-row gap-4 md:items-end" role="search" aria-label="Filter produk">
       <div class="flex-1">
         <label for="search" class="block font-body font-semibold text-sm mb-1.5">Cari produk</label>
         <input
@@ -25,7 +26,7 @@
           name="search"
           value="<%= searchTerm %>"
           placeholder="Contoh: beras, gula, minyak…"
-          class="w-full border-2 border-kraft-300 rounded-lg px-4 py-2.5 font-body focus:outline-none focus:border-chili"
+          class="w-full border border-kraft-300 rounded-lg px-4 py-2.5 font-body focus:outline-none focus:border-chili"
         />
       </div>
 
@@ -34,12 +35,12 @@
         <select
           id="kategori"
           name="kategori"
-          class="w-full border-2 border-kraft-300 rounded-lg px-4 py-2.5 font-body focus:outline-none focus:border-chili"
+          class="w-full border border-kraft-300 rounded-lg px-4 py-2.5 font-body focus:outline-none focus:border-chili"
         >
           <option value="">Semua kategori</option>
-          <% categories.forEach(function(cat) { %>
+          <% Object.keys(categoryLabels).forEach(function(cat) { %>
             <option value="<%= cat %>" <%= selectedCategory === cat ? 'selected' : '' %>>
-              <%= categoryLabels[cat] || cat %>
+              <%= categoryLabels[cat] %>
             </option>
           <% }); %>
         </select>
@@ -47,51 +48,32 @@
 
       <div class="flex gap-2">
         <button type="submit" class="bg-chili hover:bg-chili-dark text-kraft-50 font-body font-bold px-5 py-2.5 rounded-lg transition-colors">
-          Saring
+          Filter
         </button>
-        <% if (selectedCategory || searchTerm) { %>
-          <a href="/produk" class="border-2 border-ink font-body font-bold px-5 py-2.5 rounded-lg hover:bg-kraft-100 transition-colors">
-            Reset
-          </a>
-        <% } %>
+        <button type="button" id="filter-reset-btn" class="border border-kraft-300 font-body font-bold px-5 py-2.5 rounded-lg hover:bg-kraft-100 transition-colors">
+          Reset
+        </button>
       </div>
     </form>
 
-    <% if (products.length === 0) { %>
-      <div class="text-center py-20 border-2 border-dashed border-kraft-300 rounded-2xl">
-        <p class="text-5xl mb-4" aria-hidden="true">🔍</p>
-        <p class="font-display font-bold text-xl mb-1">Produk tidak ditemukan</p>
-        <p class="font-body text-ink/60">Coba ubah kata kunci atau kategori pencarian.</p>
-      </div>
-    <% } else { %>
-      <p class="font-body text-sm text-ink/60 mb-5">Menampilkan <%= products.length %> produk</p>
-      <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
-        <% products.forEach(function(product) { %>
-          <article class="price-tag">
-            <div class="price-tag__body">
-              <p class="text-4xl mb-2" aria-hidden="true"><%= product.icon %></p>
-              <p class="font-body text-[11px] font-bold uppercase tracking-wide text-leaf mb-1">
-                <%= categoryLabels[product.category] || product.category %>
-              </p>
-              <h2 class="font-display font-bold text-lg leading-snug mb-1">
-                <a href="/produk/<%= product.id %>" class="hover:text-chili"><%= product.name %></a>
-              </h2>
-              <p class="font-body text-sm text-ink/60 mb-3">per <%= product.unit %></p>
-              <div class="flex items-center justify-between">
-                <p class="font-display font-black text-xl text-chili"><%= formatRupiah(product.price) %></p>
-                <p class="font-body text-xs text-ink/60 flex items-center gap-1.5">
-                  <span class="stock-dot <%= product.stock > 5 ? 'bg-leaf' : 'bg-turmeric' %>"></span>
-                  Stok <%= product.stock %>
-                </p>
-              </div>
-            </div>
-          </article>
-        <% }); %>
-      </div>
-    <% } %>
+    <p id="result-count" class="font-body text-sm text-ink/60 mb-5"></p>
+
+    <div id="product-grid" class="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
+      <p class="col-span-full text-center py-12 text-ink/50 font-body">Memuat produk…</p>
+    </div>
+
+    <div id="empty-state" class="hidden text-center py-20 border-2 border-dashed border-kraft-300 rounded-2xl">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-12 h-12 mx-auto mb-4 text-kraft-300" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.3-4.3"/></svg>
+      <p class="font-display font-bold text-xl mb-1">Produk tidak ditemukan</p>
+      <p class="font-body text-ink/60">Coba ubah kata kunci atau kategori pencarian.</p>
+    </div>
   </main>
 
   <%- include('partials/footer') %>
+  <script>
+    window.__CATEGORY_LABELS__ = JSON.parse('<%- JSON.stringify(categoryLabels) %>');
+  </script>
   <script src="/js/main.js"></script>
+  <script src="/js/produk.js"></script>
 </body>
 </html>

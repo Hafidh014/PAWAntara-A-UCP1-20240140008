@@ -1,7 +1,9 @@
-<header class="sticky top-0 z-50 bg-kraft-50/95 backdrop-blur border-b-2 border-ink">
+<header class="sticky top-0 z-50 bg-kraft-50/95 backdrop-blur border-b border-kraft-300">
   <nav class="max-w-6xl mx-auto px-5 flex items-center justify-between h-16" aria-label="Navigasi utama">
     <a href="/" class="flex items-center gap-2 font-display font-bold text-xl text-ink shrink-0">
-      <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-chili text-kraft-50 text-lg rotate-[-6deg]">🌾</span>
+      <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-chili text-kraft-50">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      </span>
       <span>Toko Ariesta</span>
     </a>
 
@@ -10,17 +12,32 @@
       <li><a href="/" class="nav-link <%= activePage === 'beranda' ? 'nav-link--active' : '' %>">Beranda</a></li>
       <li><a href="/produk" class="nav-link <%= activePage === 'produk' ? 'nav-link--active' : '' %>">Produk</a></li>
       <li><a href="/tanya-ai" class="nav-link <%= activePage === 'tanya-ai' ? 'nav-link--active' : '' %>">Tanya AI</a></li>
+      <% if (locals.isLoggedIn) { %>
+        <li><a href="/dashboard" class="nav-link <%= activePage === 'dashboard' ? 'nav-link--active' : '' %>">Dashboard</a></li>
+      <% } %>
     </ul>
 
-    <a href="/tanya-ai" class="hidden md:inline-flex items-center gap-1.5 bg-leaf hover:bg-leaf-dark text-kraft-50 font-body font-bold text-sm px-4 py-2.5 rounded-full transition-colors">
-      💬 Tanya AI
-    </a>
+    <div class="hidden md:flex items-center gap-3">
+      <a href="/tanya-ai" class="inline-flex items-center gap-1.5 bg-leaf hover:bg-leaf-dark text-kraft-50 font-body font-bold text-sm px-4 py-2.5 rounded-full transition-colors">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="M4 5h16v11H8l-4 4V5Z"/></svg>
+        Tanya AI
+      </a>
+      <% if (locals.isLoggedIn) { %>
+        <button type="button" data-logout-btn class="inline-flex items-center gap-1.5 border border-kraft-300 text-ink font-body font-bold text-sm px-4 py-2.5 rounded-full hover:bg-kraft-100 transition-colors">
+          Logout
+        </button>
+      <% } else { %>
+        <a href="/login" class="inline-flex items-center gap-1.5 border border-kraft-300 text-ink font-body font-bold text-sm px-4 py-2.5 rounded-full hover:bg-kraft-100 transition-colors">
+          Admin
+        </a>
+      <% } %>
+    </div>
 
     <!-- Hamburger button (mobile) -->
     <button
       id="hamburger-btn"
       type="button"
-      class="md:hidden flex flex-col justify-center items-center h-10 w-10 rounded-md border-2 border-ink"
+      class="md:hidden flex flex-col justify-center items-center h-10 w-10 rounded-md border border-kraft-300"
       aria-label="Buka menu navigasi"
       aria-expanded="false"
       aria-controls="mobile-menu"
@@ -32,9 +49,15 @@
   </nav>
 
   <!-- Mobile menu -->
-  <ul id="mobile-menu" class="md:hidden hidden flex-col gap-1 px-5 pb-5 font-body font-semibold text-ink border-t-2 border-ink bg-kraft-50">
+  <ul id="mobile-menu" class="md:hidden hidden flex-col gap-1 px-5 pb-5 font-body font-semibold text-ink border-t border-kraft-300 bg-kraft-50">
     <li><a href="/" class="block py-3 <%= activePage === 'beranda' ? 'text-chili' : '' %>">Beranda</a></li>
     <li><a href="/produk" class="block py-3 <%= activePage === 'produk' ? 'text-chili' : '' %>">Produk</a></li>
-    <li><a href="/tanya-ai" class="block py-3 <%= activePage === 'tanya-ai' ? 'text-chili' : '' %>">Tanya AI 💬</a></li>
+    <li><a href="/tanya-ai" class="block py-3 <%= activePage === 'tanya-ai' ? 'text-chili' : '' %>">Tanya AI</a></li>
+    <% if (locals.isLoggedIn) { %>
+      <li><a href="/dashboard" class="block py-3 <%= activePage === 'dashboard' ? 'text-chili' : '' %>">Dashboard</a></li>
+      <li><button type="button" data-logout-btn class="block py-3 text-left w-full">Logout</button></li>
+    <% } else { %>
+      <li><a href="/login" class="block py-3 <%= activePage === 'login' ? 'text-chili' : '' %>">Login Admin</a></li>
+    <% } %>
   </ul>
 </header>

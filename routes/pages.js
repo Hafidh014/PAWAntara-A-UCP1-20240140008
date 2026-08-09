@@ -2,18 +2,8 @@
 const express = require("express");
 const router = express.Router();
 const products = require("../data/products");
-
-// Label kategori yang enak dibaca untuk dropdown filter
-const CATEGORY_LABELS = {
-  beras: "Beras",
-  minyak: "Minyak Goreng",
-  gula: "Gula",
-  telur: "Telur",
-  sembako: "Sembako Lain",
-  bumbu: "Bumbu Dapur",
-  "rumah-tangga": "Rumah Tangga",
-  minuman: "Minuman",
-};
+const categoryLabels = require("../data/categoryLabels");
+const { requireAuthPage, isLoggedIn } = require("../middleware/auth");
 
 function formatRupiah(number) {
   return "Rp" + number.toLocaleString("id-ID");
@@ -30,33 +20,21 @@ router.get("/", (req, res) => {
   });
 });
 
-// GET /produk — daftar produk + filter kategori/search lewat query string (FR-06)
+// GET /produk — daftar produk publik.
+// Sprint 2: data TIDAK lagi di-render langsung dari array server, tapi
+// diambil browser lewat fetch ke GET /api/products (FR-16), supaya sumber
+// datanya sama persis dengan yang dipakai dashboard admin untuk CRUD, dan
+// perubahan admin langsung kelihatan tanpa restart server.
+// Query string (?kategori=/?search=) tetap didukung sebagai nilai awal filter.
 router.get("/produk", (req, res) => {
   const { kategori, search } = req.query;
-  let filtered = products;
-
-  if (kategori) {
-    filtered = filtered.filter(
-      (p) => p.category.toLowerCase() === String(kategori).toLowerCase()
-    );
-  }
-
-  if (search) {
-    const term = String(search).toLowerCase().trim();
-    filtered = filtered.filter((p) => p.name.toLowerCase().includes(term));
-  }
-
-  const categories = [...new Set(products.map((p) => p.category))];
 
   res.render("produk", {
     title: "Daftar Produk — Toko Sembako Ariesta",
     activePage: "produk",
-    products: filtered,
-    categories,
-    categoryLabels: CATEGORY_LABELS,
+    categoryLabels,
     selectedCategory: kategori || "",
     searchTerm: search || "",
-    formatRupiah,
   });
 });
 
@@ -82,11 +60,30 @@ router.get("/produk/:id", (req, res) => {
   });
 });
 
-// GET /tanya-ai — tampilan chat (logic balasan menyusul di Sprint 2)
+// GET /tanya-ai — chat Tanya AI, balasan lewat POST /api/chat (FR-14, FR-16)
 router.get("/tanya-ai", (req, res) => {
   res.render("tanya-ai", {
     title: "Tanya AI — Toko Sembako Ariesta",
     activePage: "tanya-ai",
+  });
+});
+
+// GET /login — halaman login admin/kasir (FR-10)
+router.get("/login", (req, res) => {
+  if (isLoggedIn(req)) return res.redirect("/dashboard");
+  res.render("login", {
+    title: "Login Admin — Toko Sembako Ariesta",
+    activePage: "login",
+  });
+});
+
+// GET /dashboard — hanya bisa diakses setelah login (FR-12)
+router.get("/dashboard", requireAuthPage, (req, res) => {
+  res.render("dashboard", {
+    title: "Dashboard Admin — Toko Sembako Ariesta",
+    activePage: "dashboard",
+    categoryLabels,
+    adminName: req.session.username,
   });
 });
 

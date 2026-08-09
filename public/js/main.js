@@ -1,4 +1,4 @@
-// public/js/main.js
+// public/js/main.js — dipakai di semua halaman (navbar + util bersama)
 
 // ---- Hamburger menu (mobile navbar) ----
 // FR-03: dibuka/ditutup pakai vanilla JS (addEventListener + toggle class),
@@ -15,7 +15,6 @@
     btn.setAttribute("aria-expanded", String(isOpen));
   });
 
-  // Tutup menu otomatis kalau link di dalamnya diklik
   menu.querySelectorAll("a").forEach(function (link) {
     link.addEventListener("click", function () {
       menu.classList.add("hidden");
@@ -26,34 +25,37 @@
   });
 })();
 
-// ---- Tanya AI: interaksi tampilan sementara (Sprint 1) ----
-// Sprint 2 bakal ganti bagian ini dengan fetch('/api/chat', { method: 'POST', ... })
-// beserta validasi input sebelum request dikirim.
-(function setupChatPlaceholder() {
-  const form = document.getElementById("chat-form");
-  const log = document.getElementById("chat-log");
-  const input = document.getElementById("chat-input");
-  if (!form || !log || !input) return;
+// ---- Logout (tombol muncul di navbar kalau sudah login) ----
+// FR-13: hapus sesi login lewat POST /api/logout, lalu balik ke beranda.
+(function setupLogout() {
+  const logoutButtons = document.querySelectorAll("[data-logout-btn]");
+  if (!logoutButtons.length) return;
 
-  form.addEventListener("submit", function (event) {
-    event.preventDefault();
-
-    const message = input.value.trim();
-    if (!message) return; // validasi dasar: cegah submit kosong
-
-    const userBubble = document.createElement("div");
-    userBubble.className = "chat-bubble chat-bubble--user";
-    userBubble.textContent = message;
-    log.appendChild(userBubble);
-
-    const aiBubble = document.createElement("div");
-    aiBubble.className = "chat-bubble chat-bubble--ai";
-    aiBubble.innerHTML =
-      "Logika balasan AI dummy belum aktif di Sprint 1. " +
-      "<em class='text-xs text-ink/50'>(Menyusul di Sprint 2 lewat POST /api/chat.)</em>";
-    log.appendChild(aiBubble);
-
-    log.scrollTop = log.scrollHeight;
-    input.value = "";
+  logoutButtons.forEach(function (btn) {
+    btn.addEventListener("click", async function () {
+      btn.disabled = true;
+      try {
+        const res = await fetch("/api/logout", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+        });
+        const data = await res.json();
+        if (res.ok && data.status === "success") {
+          window.location.href = "/";
+        } else {
+          alert(data.message || "Gagal logout, coba lagi.");
+          btn.disabled = false;
+        }
+      } catch (err) {
+        alert("Tidak bisa terhubung ke server. Coba lagi.");
+        btn.disabled = false;
+      }
+    });
   });
 })();
+
+// ---- Util bersama ----
+function formatRupiah(number) {
+  const n = Number(number) || 0;
+  return "Rp" + n.toLocaleString("id-ID");
+}

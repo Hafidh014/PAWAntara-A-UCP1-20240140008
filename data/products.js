@@ -1,8 +1,11 @@
 // data/products.js
 // Data produk dummy Toko Sembako Ariesta.
 // Sprint 1: dipakai untuk render EJS & endpoint GET /api/products (read-only).
-// Sprint 2: sumber data ini akan "naik level" jadi array in-memory yang bisa
+// Sprint 2: sumber data ini "naik level" jadi array in-memory yang bisa
 // diubah lewat REST API CRUD (POST/PUT/DELETE) yang dilindungi login.
+//
+// Field `image` berisi path ke file gambar di /public/images/products/.
+// Sekarang masih pakai placeholder (inisial produk)
 
 const products = [
   {
@@ -12,7 +15,7 @@ const products = [
     price: 65000,
     stock: 20,
     unit: "karung",
-    icon: "🌾",
+    image: "/images/products/beras-pandan-wangi.svg",
     description:
       "Beras pandan wangi kualitas premium, pulen dan wangi alami. Cocok untuk kebutuhan sehari-hari keluarga.",
   },
@@ -23,7 +26,7 @@ const products = [
     price: 34000,
     stock: 15,
     unit: "jerigen",
-    icon: "🛢️",
+    image: "/images/products/minyak-goreng.svg",
     description:
       "Minyak goreng kemasan jernih, hasil penyaringan berlapis, aman untuk menggoreng maupun menumis.",
   },
@@ -34,7 +37,7 @@ const products = [
     price: 16000,
     stock: 30,
     unit: "kg",
-    icon: "🍬",
+    image: "/images/products/gula-pasir.svg",
     description:
       "Gula pasir putih bersih dari petani lokal, butiran halus dan mudah larut.",
   },
@@ -45,7 +48,7 @@ const products = [
     price: 28000,
     stock: 25,
     unit: "kg",
-    icon: "🥚",
+    image: "/images/products/telur-ayam.svg",
     description:
       "Telur ayam negeri segar, ukuran sedang-besar, dikirim langsung dari peternakan mitra.",
   },
@@ -56,7 +59,7 @@ const products = [
     price: 13000,
     stock: 18,
     unit: "bungkus",
-    icon: "🌾",
+    image: "/images/products/tepung-terigu.svg",
     description:
       "Tepung terigu serbaguna untuk gorengan, kue, maupun keperluan dapur lainnya.",
   },
@@ -67,7 +70,7 @@ const products = [
     price: 21000,
     stock: 22,
     unit: "botol",
-    icon: "🍯",
+    image: "/images/products/kecap-manis.svg",
     description:
       "Kecap manis kental, rasa gurih-manis pas untuk masakan rumahan sehari-hari.",
   },
@@ -78,7 +81,7 @@ const products = [
     price: 15500,
     stock: 12,
     unit: "botol",
-    icon: "🧴",
+    image: "/images/products/sabun-cuci-piring.svg",
     description:
       "Sabun cuci piring cair, formula ampuh mengangkat lemak dengan aroma jeruk segar.",
   },
@@ -89,7 +92,7 @@ const products = [
     price: 12000,
     stock: 40,
     unit: "renceng",
-    icon: "☕",
+    image: "/images/products/kopi-bubuk.svg",
     description:
       "Kopi bubuk sachet praktis, cocok untuk stok dapur atau dijual eceran.",
   },

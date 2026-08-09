@@ -1,46 +1,34 @@
 /* style.css — flourishes on top of Tailwind utility classes.
-   Signature element: product cards styled like hanging market price tags. */
+   Modern, clean aesthetic: soft shadows, rounded cards, subtle color accents. */
 
 body {
-  font-family: "Plus Jakarta Sans", sans-serif;
-  background-color: #efe6d2;
-  background-image: radial-gradient(#d8cbaa 0.7px, transparent 0.7px);
-  background-size: 18px 18px;
+  font-family: "Inter", sans-serif;
+  background-color: #f6f7f9;
 }
 
 .font-display {
-  font-family: "Fraunces", serif;
+  font-family: "Manrope", sans-serif;
 }
 
 /* ---------- Nav links ---------- */
 .nav-link {
   position: relative;
   padding-bottom: 2px;
+  transition: color 0.15s ease;
 }
-.nav-link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -4px;
-  height: 3px;
-  width: 0%;
-  background-color: #c1442e;
-  transition: width 0.2s ease;
-}
-.nav-link:hover::after,
-.nav-link--active::after {
-  width: 100%;
+.nav-link:hover {
+  color: #4f46e5;
 }
 .nav-link--active {
-  color: #c1442e;
+  color: #4f46e5;
 }
 
 /* ---------- Hamburger ---------- */
 .hamburger-line {
   display: block;
   width: 22px;
-  height: 2.5px;
-  background-color: #2b2620;
+  height: 2px;
+  background-color: #0f172a;
   margin: 2.5px 0;
   border-radius: 2px;
   transition: transform 0.25s ease, opacity 0.2s ease;
@@ -55,85 +43,76 @@ body {
   transform: translateY(-5px) rotate(-45deg);
 }
 
-/* ---------- Hero signboard ---------- */
+/* ---------- Hero (modern gradient panel) ---------- */
 .signboard {
-  background: repeating-linear-gradient(
-    135deg,
-    #9e3524,
-    #9e3524 14px,
-    #c1442e 14px,
-    #c1442e 28px
-  );
+  background: linear-gradient(135deg, #4f46e5 0%, #4338ca 55%, #3730a3 100%);
+  position: relative;
+  overflow: hidden;
+}
+.signboard::before {
+  content: "";
+  position: absolute;
+  top: -80px;
+  right: -80px;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+}
+.signboard::after {
+  content: "";
+  position: absolute;
+  bottom: -100px;
+  left: 10%;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
 }
 
-/* ---------- Price tag product card (signature element) ---------- */
+/* ---------- Product card (modern) ---------- */
 .price-tag {
   position: relative;
-  background: #fffdf8;
-  border: 2px solid #2b2620;
-  border-radius: 10px;
-  padding: 1.5rem 1.25rem 1.25rem;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-  box-shadow: 4px 4px 0 #d8cbaa;
+  background: #ffffff;
+  border: 1px solid #eef0f4;
+  border-radius: 16px;
+  padding: 1.5rem 1.25rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
 .price-tag:hover {
-  transform: translateY(-4px) rotate(0deg) !important;
-  box-shadow: 6px 6px 0 #d9a441;
-}
-.price-tag:nth-child(3n + 1) {
-  transform: rotate(-1.4deg);
-}
-.price-tag:nth-child(3n + 2) {
-  transform: rotate(1deg);
-}
-.price-tag:nth-child(3n) {
-  transform: rotate(-0.6deg);
-}
-.price-tag::before {
-  /* the "hole" at the top of the tag */
-  content: "";
-  position: absolute;
-  top: -9px;
-  left: 22px;
-  width: 16px;
-  height: 16px;
-  background: #efe6d2;
-  border: 2px solid #2b2620;
-  border-radius: 50%;
-}
-.price-tag::after {
-  /* perforated cut-line under the hole */
-  content: "";
-  position: absolute;
-  top: 20px;
-  left: 0;
-  right: 0;
-  height: 0;
-  border-top: 2px dashed #d8cbaa;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.15);
+  border-color: #e0e1fb;
 }
 .price-tag .price-tag__body {
-  margin-top: 14px;
+  margin-top: 0;
 }
 
 /* ---------- Chat bubbles (Tanya AI) ---------- */
 .chat-bubble {
   max-width: 80%;
   padding: 0.65rem 1rem;
-  border-radius: 1rem;
+  border-radius: 1.1rem;
   font-size: 0.95rem;
   line-height: 1.45;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
 }
 .chat-bubble--user {
-  background: #4c7a3d;
-  color: #fffdf8;
-  border-bottom-right-radius: 0.25rem;
+  background: #4f46e5;
+  color: #ffffff;
+  border-bottom-right-radius: 0.35rem;
   margin-left: auto;
 }
 .chat-bubble--ai {
-  background: #fffdf8;
-  border: 2px solid #2b2620;
-  border-bottom-left-radius: 0.25rem;
+  background: #ffffff;
+  border: 1px solid #eef0f4;
+  border-bottom-left-radius: 0.35rem;
   margin-right: auto;
+}
+.chat-bubble--typing {
+  opacity: 0.6;
+  font-style: italic;
 }
 
 /* ---------- Misc ---------- */

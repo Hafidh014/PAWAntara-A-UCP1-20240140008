@@ -11,7 +11,7 @@
 
     <% if (!product) { %>
       <section class="text-center py-20 border-2 border-dashed border-kraft-300 rounded-2xl" aria-labelledby="notfound-heading">
-        <p class="text-6xl mb-4" aria-hidden="true">📭</p>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-14 h-14 mx-auto mb-4 text-kraft-300" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg>
         <h1 id="notfound-heading" class="font-display font-bold text-2xl mb-2">Produk Tidak Ditemukan</h1>
         <p class="font-body text-ink/60 mb-6">Produk yang kamu cari mungkin sudah tidak tersedia atau ID-nya salah.</p>
         <a href="/produk" class="inline-block bg-chili hover:bg-chili-dark text-kraft-50 font-body font-bold px-6 py-3 rounded-full transition-colors">
@@ -20,8 +20,8 @@
       </section>
     <% } else { %>
       <article class="grid md:grid-cols-2 gap-10 items-start">
-        <div class="bg-kraft-50 border-2 border-ink rounded-2xl p-12 flex items-center justify-center shadow-[6px_6px_0_#D8CBAA]">
-          <span class="text-8xl" aria-hidden="true"><%= product.icon %></span>
+        <div class="bg-kraft-100 rounded-2xl overflow-hidden shadow-sm aspect-square">
+          <img src="<%= product.image %>" alt="<%= product.name %>" class="w-full h-full object-cover" />
         </div>
 
         <div>
@@ -46,7 +46,8 @@
           <p class="font-body text-ink/80 leading-relaxed mb-8"><%= product.description %></p>
 
           <a href="/tanya-ai" class="inline-flex items-center gap-1.5 bg-ink text-kraft-50 font-body font-bold px-6 py-3 rounded-full hover:bg-black transition-colors">
-            💬 Tanya soal produk ini
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="M4 5h16v11H8l-4 4V5Z"/></svg>
+            Tanya soal produk ini
           </a>
         </div>
       </article>
