@@ -15,7 +15,7 @@ const products = [
     price: 65000,
     stock: 20,
     unit: "karung",
-    image: "/images/products/beras-pandan-wangi.svg",
+    image: "/images/Beras.jpg",
     description:
       "Beras pandan wangi kualitas premium, pulen dan wangi alami. Cocok untuk kebutuhan sehari-hari keluarga.",
   },
@@ -26,7 +26,7 @@ const products = [
     price: 34000,
     stock: 15,
     unit: "jerigen",
-    image: "/images/products/minyak-goreng.svg",
+    image: "/images/MinyakGoreng.jpg",
     description:
       "Minyak goreng kemasan jernih, hasil penyaringan berlapis, aman untuk menggoreng maupun menumis.",
   },
@@ -37,18 +37,18 @@ const products = [
     price: 16000,
     stock: 30,
     unit: "kg",
-    image: "/images/products/gula-pasir.svg",
+    image: "/images/GulaPasir.jpg",
     description:
       "Gula pasir putih bersih dari petani lokal, butiran halus dan mudah larut.",
   },
   {
     id: 4,
-    name: "Telur Ayam Negeri 1kg",
+    name: "Telur ayam",
     category: "telur",
     price: 28000,
     stock: 25,
     unit: "kg",
-    image: "/images/products/telur-ayam.svg",
+    image: "/images/Telur.jpg",
     description:
       "Telur ayam negeri segar, ukuran sedang-besar, dikirim langsung dari peternakan mitra.",
   },
@@ -59,7 +59,7 @@ const products = [
     price: 13000,
     stock: 18,
     unit: "bungkus",
-    image: "/images/products/tepung-terigu.svg",
+    image: "/images/Tepung.jpg",
     description:
       "Tepung terigu serbaguna untuk gorengan, kue, maupun keperluan dapur lainnya.",
   },
@@ -70,7 +70,7 @@ const products = [
     price: 21000,
     stock: 22,
     unit: "botol",
-    image: "/images/products/kecap-manis.svg",
+    image: "/images/KecapManis.jpg",
     description:
       "Kecap manis kental, rasa gurih-manis pas untuk masakan rumahan sehari-hari.",
   },
@@ -81,7 +81,7 @@ const products = [
     price: 15500,
     stock: 12,
     unit: "botol",
-    image: "/images/products/sabun-cuci-piring.svg",
+    image: "/images/SabunCuciPiring.jpg",
     description:
       "Sabun cuci piring cair, formula ampuh mengangkat lemak dengan aroma jeruk segar.",
   },
@@ -92,7 +92,7 @@ const products = [
     price: 12000,
     stock: 40,
     unit: "renceng",
-    image: "/images/products/kopi-bubuk.svg",
+    image: "/images/KopiBubuk.jpg",
     description:
       "Kopi bubuk sachet praktis, cocok untuk stok dapur atau dijual eceran.",
   },
