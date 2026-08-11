@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <%- include('partials/head') %>
+</head>
+<body class="text-ink">
+  <%- include('partials/navbar') %>
+
+  <main class="max-w-6xl mx-auto px-5 py-12">
+    <header class="mb-8 flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <p class="font-body font-bold text-chili uppercase tracking-widest text-xs mb-1">Dashboard</p>
+        <h1 class="font-display font-bold text-3xl md:text-4xl">Halo, <%= adminName %></h1>
+        <p class="font-body text-ink/70 mt-1">Kelola stok &amp; harga produk toko dari sini.</p>
+      </div>
+    </header>
+
+    <!-- ===== Form tambah produk ===== -->
+    <section class="bg-kraft-50 border border-kraft-300 rounded-2xl p-6 mb-10 shadow-sm">
+      <h2 class="font-display font-bold text-xl mb-4">Tambah Produk Baru</h2>
+
+      <div id="add-product-error" class="hidden bg-chili/10 border-2 border-chili text-chili-dark font-body text-sm rounded-lg px-4 py-3 mb-4" role="alert"></div>
+      <div id="add-product-success" class="hidden bg-leaf/10 border-2 border-leaf text-leaf-dark font-body text-sm rounded-lg px-4 py-3 mb-4" role="status"></div>
+
+      <form id="add-product-form" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" novalidate>
+        <div>
+          <label for="p-name" class="block font-body font-semibold text-sm mb-1.5">Nama Produk</label>
+          <input type="text" id="p-name" name="name" required class="w-full border border-kraft-300 rounded-lg px-3 py-2 font-body focus:outline-none focus:border-chili" />
+        </div>
+
+        <div>
+          <label for="p-category" class="block font-body font-semibold text-sm mb-1.5">Kategori</label>
+          <input type="text" id="p-category" name="category" required list="category-options" placeholder="mis. beras, gula, minyak" class="w-full border border-kraft-300 rounded-lg px-3 py-2 font-body focus:outline-none focus:border-chili" />
+          <datalist id="category-options">
+            <% Object.keys(categoryLabels).forEach(function(key) { %>
+              <option value="<%= key %>"><%= categoryLabels[key] %></option>
+            <% }); %>
+          </datalist>
+        </div>
+
+        <div>
+          <label for="p-unit" class="block font-body font-semibold text-sm mb-1.5">Satuan</label>
+          <input type="text" id="p-unit" name="unit" placeholder="mis. kg, botol, karung" class="w-full border border-kraft-300 rounded-lg px-3 py-2 font-body focus:outline-none focus:border-chili" />
+        </div>
+
+        <div>
+          <label for="p-price" class="block font-body font-semibold text-sm mb-1.5">Harga (Rp)</label>
+          <input type="number" id="p-price" name="price" min="0" step="500" required class="w-full border border-kraft-300 rounded-lg px-3 py-2 font-body focus:outline-none focus:border-chili" />
+        </div>
+
+        <div>
+          <label for="p-stock" class="block font-body font-semibold text-sm mb-1.5">Stok</label>
+          <input type="number" id="p-stock" name="stock" min="0" required class="w-full border border-kraft-300 rounded-lg px-3 py-2 font-body focus:outline-none focus:border-chili" />
+        </div>
+
+        <div>
+          <label for="p-image" class="block font-body font-semibold text-sm mb-1.5">Gambar (URL/path)</label>
+          <input type="text" id="p-image" name="image" placeholder="/images/products/nama-file.jpg" class="w-full border border-kraft-300 rounded-lg px-3 py-2 font-body focus:outline-none focus:border-chili" />
+          <p class="font-body text-xs text-ink/50 mt-1">Kosongkan untuk pakai gambar placeholder dulu, ganti nanti setelah upload foto asli.</p>
+        </div>
+
+        <div class="sm:col-span-2 lg:col-span-3">
+          <label for="p-description" class="block font-body font-semibold text-sm mb-1.5">Deskripsi</label>
+          <textarea id="p-description" name="description" rows="2" class="w-full border border-kraft-300 rounded-lg px-3 py-2 font-body focus:outline-none focus:border-chili"></textarea>
+        </div>
+
+        <div class="sm:col-span-2 lg:col-span-3">
+          <button type="submit" id="add-product-btn" class="bg-leaf hover:bg-leaf-dark text-kraft-50 font-body font-bold px-6 py-2.5 rounded-full transition-colors disabled:opacity-60">
+            + Tambah Produk
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===== Tabel produk ===== -->
+    <section>
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="font-display font-bold text-xl">Daftar Produk</h2>
+        <p id="product-count" class="font-body text-sm text-ink/60"></p>
+      </div>
+
+      <div class="overflow-x-auto bg-kraft-50 border border-kraft-300 rounded-2xl">
+        <table class="w-full text-left font-body text-sm min-w-[720px]">
+          <thead class="bg-ink text-kraft-50">
+            <tr>
+              <th class="px-4 py-3">Produk</th>
+              <th class="px-4 py-3">Kategori</th>
+              <th class="px-4 py-3">Harga</th>
+              <th class="px-4 py-3">Stok</th>
+              <th class="px-4 py-3">Satuan</th>
+              <th class="px-4 py-3 text-right">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="product-table-body" class="divide-y-2 divide-kraft-200">
+            <tr><td colspan="6" class="px-4 py-8 text-center text-ink/50">Memuat produk…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <%- include('partials/footer') %>
+  <script src="/js/main.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
